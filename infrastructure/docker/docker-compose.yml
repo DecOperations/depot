@@ -1,0 +1,78 @@
+name: xops-dev
+
+services:
+  # ── Postgres ──────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: xops-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: xops
+      POSTGRES_PASSWORD: xops
+      POSTGRES_DB: xops
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xops"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Redis ─────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: xops-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --save 60 1 --loglevel warning
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── MinIO (local s3worm) ──────────────────────
+  minio:
+    image: minio/minio:latest
+    container_name: xops-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # MinIO Console
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── MinIO bucket init ─────────────────────────
+  minio-init:
+    image: minio/mc:latest
+    container_name: xops-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+        mc alias set local http://minio:9000 minioadmin minioadmin;
+        mc mb --ignore-existing local/xops;
+        mc anonymous set download local/xops/public;
+        echo 'MinIO bucket xops ready';
+      "
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:

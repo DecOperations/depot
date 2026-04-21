@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter';
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-0 text-white;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-1;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/20 rounded-full;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .deploy-status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  /* Terminal / code blocks */
+  .terminal {
+    @apply bg-surface-1 border border-white/10 rounded-lg p-4 font-mono text-sm text-green-400;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full px-3 py-2 bg-surface-3 border border-white/10 rounded-lg text-sm text-white
+           placeholder-white/25 focus:outline-none focus:ring-1 focus:ring-brand-500/50
+           focus:border-brand-500/50 transition-colors;
+  }
+}

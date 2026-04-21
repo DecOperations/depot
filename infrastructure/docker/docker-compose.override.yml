@@ -1,0 +1,7 @@
+# Optional local overrides — copy to docker-compose.override.yml and customize.
+# Example: published ports, resource limits, or extra services.
+#
+# version: "3.9"
+# services:
+#   postgres:
+#     ports: ["5432:5432"]

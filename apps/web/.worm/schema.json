@@ -1,0 +1,61 @@
+{
+  "models": {
+    "UserProfile": {
+      "path": "users/(userId:string)",
+      "file": "profile.json",
+      "fields": {
+        "userId": { "type": "string" },
+        "email": { "type": "string", "nullable": true },
+        "name": { "type": "string", "nullable": true },
+        "avatarUrl": { "type": "string", "nullable": true },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "ProjectMeta": {
+      "path": "users/(userId:string)/projects/(slug:string)",
+      "file": "project.json",
+      "fields": {
+        "projectId": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "framework": { "type": "string" },
+        "repoUrl": { "type": "string", "nullable": true },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "DeploymentManifest": {
+      "path": "users/(userId:string)/projects/(slug:string)/deployments/(deployId:string)",
+      "file": "manifest.json",
+      "sync": { "strategy": "lww" },
+      "fields": {
+        "deploymentId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "projectSlug": { "type": "string" },
+        "userId": { "type": "string" },
+        "framework": { "type": "string" },
+        "status": { "type": "string" },
+        "branch": { "type": "string", "nullable": true },
+        "commitSha": { "type": "string", "nullable": true },
+        "cid": { "type": "string", "nullable": true },
+        "publicUrl": { "type": "string", "nullable": true },
+        "costCredits": { "type": "number" },
+        "startedAt": { "type": "string", "nullable": true },
+        "completedAt": { "type": "string", "nullable": true },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "IpfsRecord": {
+      "path": "users/(userId:string)/projects/(slug:string)/deployments/(deployId:string)",
+      "file": "ipfs.json",
+      "fields": {
+        "cid": { "type": "string" },
+        "gatewayUrl": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "pinnedAt": { "type": "string" },
+        "provider": { "type": "string" }
+      }
+    }
+  }
+}

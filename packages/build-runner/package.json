@@ -1,0 +1,36 @@
+{
+  "name": "@xops/build-runner",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@decoperations/s3worm": "workspace:*",
+    "@pinata/sdk": "^2.1.0",
+    "@xops/config": "workspace:*",
+    "@xops/db": "workspace:*",
+    "@xops/shared": "workspace:*",
+    "bullmq": "^5.34.5",
+    "drizzle-orm": "^0.38.0",
+    "execa": "^9.0.0",
+    "glob": "^11.0.0",
+    "ioredis": "^5.4.2",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "typescript": "*"
+  }
+}

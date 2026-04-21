@@ -1,0 +1,27 @@
+{
+  "name": "@xops/builder",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@decoperations/s3worm": "workspace:*",
+    "@xops/build-runner": "workspace:*",
+    "@xops/db": "workspace:*",
+    "@xops/shared": "workspace:*",
+    "drizzle-orm": "^0.38.0",
+    "fastify": "^5.1.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "tsx": "^4.19.0",
+    "typescript": "*"
+  }
+}
