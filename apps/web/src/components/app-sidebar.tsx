@@ -30,7 +30,7 @@ export function AppSidebar() {
       <div className="h-14 flex items-center px-5 border-b border-white/5">
         <Link href="/app" className="flex items-center gap-2 font-bold">
           <span className="w-5 h-5 rounded bg-brand-500 flex items-center justify-center text-xs font-black">X</span>
-          xops
+          depot
         </Link>
       </div>
 

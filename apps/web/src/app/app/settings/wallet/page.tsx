@@ -52,7 +52,7 @@ export default function WalletSettingsPage() {
       const message = new SiweMessage({
         domain: window.location.host,
         address,
-        statement: 'Link this wallet to your xops account',
+        statement: 'Link this wallet to your depot account',
         uri: window.location.origin,
         version: '1',
         chainId: chain?.id ?? 1,

@@ -1,4 +1,4 @@
-# xops
+# depot
 
 > Deploy modern apps with wallet-native ownership.
 
@@ -10,8 +10,8 @@ A Vercel-inspired deployment platform for static apps — GitHub login, wallet c
 
 ```bash
 # 1. Clone
-git clone https://github.com/your-org/xops
-cd xops
+git clone https://github.com/your-org/depot
+cd depot
 
 # 2. Bootstrap everything (deps + Docker infra + DB migrations)
 make bootstrap
@@ -44,7 +44,7 @@ MinIO console: http://localhost:9001 (minioadmin / minioadmin)
   /auth         GitHub OAuth, SIWE wallet linking, session management
   /s3worm       S3 storage abstraction with WORM-locked deployment manifests
   /build-runner Framework detection + build execution + IPFS publishing
-  /cli          xops CLI (commander, ora, inquirer)
+  /cli          depot CLI (commander, ora, inquirer)
   /config       Shared typed config: framework presets, credit constants
   /ui           Low-level design system components
   /components   Higher-level product components
@@ -52,14 +52,14 @@ MinIO console: http://localhost:9001 (minioadmin / minioadmin)
 /infrastructure
   /docker       docker-compose.yml — Postgres, Redis, MinIO
   /scripts      Setup helpers
-  /templates    boot.xops reference spec
+  /templates    boot.depot reference spec
 ```
 
 ---
 
-## boot.xops
+## boot.depot
 
-Every project has an `xops.json` at its root:
+Every project has an `depot.json` at its root:
 
 ```json
 {
@@ -70,20 +70,20 @@ Every project has an `xops.json` at its root:
 }
 ```
 
-See [`infrastructure/templates/boot.xops.md`](infrastructure/templates/boot.xops.md) for the full spec.
+See [`infrastructure/templates/boot.depot.md`](infrastructure/templates/boot.depot.md) for the full spec.
 
 ---
 
 ## CLI
 
 ```bash
-npm install -g @xops/cli
+npm install -g @depot/cli
 
-xops login    # opens browser auth
-xops init     # create xops.json
-xops deploy   # build + deploy
-xops logs     # view build logs
-xops projects # list your projects
+depot login    # opens browser auth
+depot init     # create depot.json
+depot deploy   # build + deploy
+depot logs     # view build logs
+depot projects # list your projects
 ```
 
 ---

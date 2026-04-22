@@ -11,7 +11,7 @@ import { statusCommand } from './commands/status.js';
 import { openCommand } from './commands/open.js';
 
 program
-  .name('xops')
+  .name('depot')
   .description('Deploy modern apps with wallet-native ownership')
   .version('0.1.0');
 

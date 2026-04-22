@@ -1,18 +1,18 @@
 {
-  "name": "xops",
+  "name": "depot",
   "private": true,
   "version": "0.1.0",
-  "description": "Wallet-native deployment platform — boot.xops",
+  "description": "Wallet-native deployment platform — boot.depot",
   "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev --parallel",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
+    "build": "turbo run build --concurrency=20",
+    "dev": "turbo run dev --concurrency=20 --filter=!@depot/cli",
+    "lint": "turbo run lint --concurrency=20",
+    "typecheck": "turbo run typecheck --concurrency=20",
     "test": "vitest run",
-    "clean": "turbo run clean && rm -rf node_modules",
-    "db:push": "turbo run db:push --filter=@xops/db",
-    "db:migrate": "turbo run db:migrate --filter=@xops/db",
-    "db:studio": "turbo run db:studio --filter=@xops/db",
+    "clean": "turbo run clean --concurrency=20 && rm -rf node_modules",
+    "db:push": "turbo run db:push --filter=@depot/db",
+    "db:migrate": "turbo run db:migrate --filter=@depot/db",
+    "db:studio": "turbo run db:studio --filter=@depot/db",
     "infra:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
     "infra:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
     "infra:logs": "docker compose -f infrastructure/docker/docker-compose.yml logs -f",
@@ -26,7 +26,7 @@
     "vitest": "^3.0.5"
   },
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=20.0.0 <25.0.0",
     "pnpm": ">=9.0.0"
   },
   "packageManager": "pnpm@9.15.0",

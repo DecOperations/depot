@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sql } from 'drizzle-orm';
-import { db } from '@xops/db';
+import { db } from '@depot/db';
 
 export async function GET() {
   try {

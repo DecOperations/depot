@@ -23,7 +23,7 @@ function getOrCreate(): PostgresJsDatabase<typeof schema> {
 }
 
 /**
- * Drizzle client — lazily connects on first use so importing `@xops/db` does not
+ * Drizzle client — lazily connects on first use so importing `@depot/db` does not
  * throw during Next.js build when `DATABASE_URL` is unset.
  */
 export const db = new Proxy({} as PostgresJsDatabase<typeof schema>, {

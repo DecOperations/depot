@@ -1,4 +1,4 @@
-import type { DeploymentStatus } from '@xops/shared';
+import type { DeploymentStatus } from '@depot/shared';
 import { Badge } from './badge.js';
 
 const map: Record<

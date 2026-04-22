@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { generateSiweNonce } from '@xops/auth';
+import { generateSiweNonce } from '@depot/auth';
 import { getSessionFromRequest } from '@/lib/api-session';
 import { getRedis } from '@/lib/redis';
 

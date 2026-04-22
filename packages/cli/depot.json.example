@@ -1,0 +1,8 @@
+{
+  "name": "lego",
+  "framework": "nextjs",
+  "rootDir": ".",
+  "buildCommand": "next build",
+  "outputDir": "out",
+  "installCommand": "pnpm install"
+}

@@ -1,11 +1,11 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { validateSession } from '@xops/auth';
-import { db, creditLedger } from '@xops/db';
+import { validateSession } from '@depot/auth';
+import { db, creditLedger } from '@depot/db';
 import { eq, sql } from 'drizzle-orm';
 
 export async function getSessionToken(): Promise<string | null> {
-  return (await cookies()).get('xops_session')?.value ?? null;
+  return (await cookies()).get('depot_session')?.value ?? null;
 }
 
 export async function getOptionalSession(): Promise<{ userId: string } | null> {

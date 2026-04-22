@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { createXOpsClient } from '@xops/sdk';
+import { createDepotClient } from '@depot/sdk';
 import { getApiUrl, requireAuth, readLink } from '../config.js';
 
 export const logsCommand = new Command('logs')
@@ -8,7 +8,7 @@ export const logsCommand = new Command('logs')
   .option('-f, --follow', 'Stream logs')
   .action(async (deploymentId?: string) => {
     const token = requireAuth();
-    const client = createXOpsClient({ baseUrl: getApiUrl(), token });
+    const client = createDepotClient({ baseUrl: getApiUrl(), token });
 
     let depId = deploymentId;
     if (!depId) {

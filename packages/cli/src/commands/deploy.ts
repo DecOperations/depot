@@ -3,9 +3,9 @@ import chalk from 'chalk';
 import ora from 'ora';
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { createXOpsClient } from '@xops/sdk';
+import { createDepotClient } from '@depot/sdk';
 import { requireAuth, getApiUrl, readLink } from '../config.js';
-import type { XOpsConfig, Deployment } from '@xops/shared';
+import type { DepotConfig, Deployment } from '@depot/shared';
 
 export const deployCommand = new Command('deploy')
   .description('Deploy current project')
@@ -16,30 +16,30 @@ export const deployCommand = new Command('deploy')
     const link = readLink();
     if (!link) {
       console.error(
-        chalk.red('\n  No linked project. Run ') + chalk.cyan('xops link') + chalk.red(' first.\n'),
+        chalk.red('\n  No linked project. Run ') + chalk.cyan('depot link') + chalk.red(' first.\n'),
       );
       process.exit(1);
     }
 
     const cwd = process.cwd();
-    const configPath = join(cwd, 'xops.json');
+    const configPath = join(cwd, 'depot.json');
 
     if (!existsSync(configPath)) {
       console.error(
-        chalk.red('\n  No xops.json found. Run ') +
-          chalk.cyan('xops init') +
+        chalk.red('\n  No depot.json found. Run ') +
+          chalk.cyan('depot init') +
           chalk.red(' first.\n'),
       );
       process.exit(1);
     }
 
-    const config = JSON.parse(readFileSync(configPath, 'utf-8')) as XOpsConfig;
+    const config = JSON.parse(readFileSync(configPath, 'utf-8')) as DepotConfig;
     const projectName = config.name ?? 'unnamed';
 
     console.log(`\n  ${chalk.bold('Deploying')} ${chalk.cyan(projectName)}`);
     console.log('  ─────────────────────────────────────');
 
-    const client = createXOpsClient({ baseUrl: getApiUrl(), token });
+    const client = createDepotClient({ baseUrl: getApiUrl(), token });
 
     const createSpinner = ora('Creating deployment...').start();
     let deployment: Deployment;
@@ -75,7 +75,7 @@ export const deployCommand = new Command('deploy')
         buildSpinner.succeed(chalk.green('Deployed!'));
         break;
       } else if (status === 'failed') {
-        buildSpinner.fail('Build failed. Run ' + chalk.cyan('xops logs') + ' for details.');
+        buildSpinner.fail('Build failed. Run ' + chalk.cyan('depot logs') + ' for details.');
         process.exit(1);
       }
     }

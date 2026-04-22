@@ -1,4 +1,4 @@
-# CLAUDE.md — xops Design System & Codebase Rules
+# CLAUDE.md — depot Design System & Codebase Rules
 
 Use this file when integrating Figma designs via MCP or making any UI changes.
 
@@ -145,7 +145,7 @@ return NextResponse.json({ error: { message: '...' } }, { status: 4xx }); // err
 ### Auth in API routes
 
 ```ts
-const token = req.cookies.get('xops_session')?.value
+const token = req.cookies.get('depot_session')?.value
   ?? req.headers.get('Authorization')?.replace('Bearer ', '');
 const session = await validateSession(token);
 if (!session) return NextResponse.json({ error: { message: 'Unauthorized' } }, { status: 401 });
@@ -198,11 +198,11 @@ users/{userId}/
 
 **Immutable manifests**: `save()` applies `IfNoneMatch: '*'` when the key ends with `manifest.json` (first-write policy for deployment records).
 
-**Schema codegen**: `pnpm --filter @xops/web run worm:codegen` (or `make worm-codegen`) regenerates `apps/web/src/generated/worm/models.ts` from `.worm/schema.json`.
+**Schema codegen**: `pnpm --filter @depot/web run worm:codegen` (or `make worm-codegen`) regenerates `apps/web/src/generated/worm/models.ts` from `.worm/schema.json`.
 
 ### Monorepo: direct `drizzle-orm` dependencies
 
-Packages that import `drizzle-orm` query helpers (`eq`, `and`, `sql`, …) in **source** must list **`drizzle-orm` in that package’s own `package.json`** (even if they already depend on `@xops/db`), so `pnpm` + `tsc --noEmit` resolve the module. Do not remove those entries without also removing the imports or re-exporting helpers from `@xops/db`.
+Packages that import `drizzle-orm` query helpers (`eq`, `and`, `sql`, …) in **source** must list **`drizzle-orm` in that package’s own `package.json`** (even if they already depend on `@depot/db`), so `pnpm` + `tsc --noEmit` resolve the module. Do not remove those entries without also removing the imports or re-exporting helpers from `@depot/db`.
 
 ---
 
@@ -224,13 +224,13 @@ Deployment status machine: `draft → queued → building → publishing → rea
 ## CLI commands
 
 ```bash
-xops login     # device auth flow
-xops init      # create xops.json
-xops link      # link to remote project
-xops deploy    # deploy current directory
-xops logs      # tail deployment logs
-xops projects  # list projects
-xops whoami    # show current user
+depot login     # device auth flow
+depot init      # create depot.json
+depot link      # link to remote project
+depot deploy    # deploy current directory
+depot logs      # tail deployment logs
+depot projects  # list projects
+depot whoami    # show current user
 ```
 
 ---
@@ -252,6 +252,6 @@ make bootstrap    # first-run setup (install + infra + migrations)
 make dev          # start everything
 make infra-up     # start Postgres + Redis + MinIO
 make db-migrate   # run Drizzle migrations
-make cli-link     # build + link xops CLI globally
+make cli-link     # build + link depot CLI globally
 make build        # production build all packages
 ```

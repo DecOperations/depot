@@ -3,8 +3,8 @@ import { glob } from 'glob';
 import { existsSync, readFileSync } from 'fs';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
-import { LIMITS } from '@xops/config';
-import type { Framework, BuildJob, BuildResult, XOpsConfig } from '@xops/shared';
+import { LIMITS } from '@depot/config';
+import type { Framework, BuildJob, BuildResult, DepotConfig } from '@depot/shared';
 import { createIpfsProvider } from './ipfs/index.js';
 import { getWorm } from './worm.js';
 import { wormPaths } from './worm-paths.js';
@@ -108,7 +108,7 @@ export class BuildRunner {
       const workDir = await this.resolveSource(job, log);
 
       const preset = detectFramework(workDir);
-      const config: XOpsConfig = {
+      const config: DepotConfig = {
         framework: preset.name,
         buildCommand: job.config.buildCommand ?? preset.buildCommand,
         outputDir: job.config.outputDir ?? preset.outputDir,
@@ -182,7 +182,7 @@ export class BuildRunner {
 
   private async resolveSource(job: BuildJob, log: (m: string) => void): Promise<string> {
     if (job.repoUrl) {
-      const tmpDir = `/tmp/xops-build-${job.deploymentId}`;
+      const tmpDir = `/tmp/depot-build-${job.deploymentId}`;
       log(`\n📥 Cloning ${job.repoUrl}...`);
       const cloneCmd = job.commitSha
         ? `git clone --depth 1 ${job.repoUrl} ${tmpDir} && cd ${tmpDir} && git checkout ${job.commitSha}`
@@ -241,4 +241,4 @@ function inferContentType(filename: string): string {
   return map[ext ?? ''] ?? 'application/octet-stream';
 }
 
-export type { BuildJob, BuildResult } from '@xops/shared';
+export type { BuildJob, BuildResult } from '@depot/shared';

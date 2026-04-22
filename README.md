@@ -1,10 +1,10 @@
-# xops
+# depot
 
 Wallet-native deployment platform: GitHub OAuth, prepaid credits, IPFS publishing, and **s3worm** ([S3 Wrapped ORM](https://s3worm.wtf)) for typed JSON and artifacts on S3-compatible storage.
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 20+ (recommended: **20/22 LTS**; Node **24** is currently a common source of dev-tooling breakage with `tsx`/watchers)
 - [pnpm](https://pnpm.io) 9+
 - Docker (for local Postgres, Redis, MinIO)
 
@@ -26,7 +26,7 @@ pnpm dev         # or: make dev
 
 ## Monorepo note — `drizzle-orm` in package manifests
 
-Under **pnpm** + `tsc --noEmit`, any package whose **source** imports `drizzle-orm` (for example `eq`, `and`, `sql`) must declare **`drizzle-orm` in that package’s `package.json`**, even if it already depends on `@xops/db`. Otherwise TypeScript may report “Cannot find module `drizzle-orm`”. Typical direct dependents: `@xops/auth`, `@xops/web`, `@xops/builder`, `@xops/build-runner`.
+Under **pnpm** + `tsc --noEmit`, any package whose **source** imports `drizzle-orm` (for example `eq`, `and`, `sql`) must declare **`drizzle-orm` in that package’s `package.json`**, even if it already depends on `@depot/db`. Otherwise TypeScript may report “Cannot find module `drizzle-orm`”. Typical direct dependents: `@depot/auth`, `@depot/web`, `@depot/builder`, `@depot/build-runner`.
 
 ## Storage terminology
 

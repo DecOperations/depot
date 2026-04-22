@@ -1,5 +1,5 @@
 {
-  "name": "@xops/builder",
+  "name": "@depot/builder",
   "version": "0.1.0",
   "private": true,
   "main": "./dist/server.js",
@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@decoperations/s3worm": "workspace:*",
-    "@xops/build-runner": "workspace:*",
-    "@xops/db": "workspace:*",
-    "@xops/shared": "workspace:*",
+    "@depot/build-runner": "workspace:*",
+    "@depot/db": "workspace:*",
+    "@depot/shared": "workspace:*",
     "drizzle-orm": "^0.38.0",
     "fastify": "^5.1.0",
     "zod": "^3.23.0"

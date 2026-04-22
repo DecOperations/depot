@@ -8,7 +8,7 @@ export function Footer() {
           <div>
             <div className="font-bold text-lg mb-4 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-brand-500 flex items-center justify-center text-xs font-black">X</span>
-              xops
+              depot
             </div>
             <p className="text-xs text-white/40 leading-relaxed">
               Deploy modern apps with wallet-native ownership.
@@ -35,7 +35,7 @@ export function Footer() {
           ))}
         </div>
         <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/30">
-          <span>© {new Date().getFullYear()} xops. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} depot. All rights reserved.</span>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-white/60 transition-colors">Privacy</Link>
             <Link href="/terms" className="hover:text-white/60 transition-colors">Terms</Link>
@@ -60,15 +60,15 @@ const FOOTER_LINKS = [
     links: [
       { label: 'Getting started', href: '/docs' },
       { label: 'CLI reference', href: '/docs/cli' },
-      { label: 'xops.json', href: '/docs/config' },
+      { label: 'depot.json', href: '/docs/config' },
       { label: 'API', href: '/docs/api' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'GitHub', href: 'https://github.com/xops-dev/xops' },
-      { label: 'Twitter', href: 'https://twitter.com/xops_dev' },
+      { label: 'GitHub', href: 'https://github.com/depot-dev/depot' },
+      { label: 'Twitter', href: 'https://twitter.com/depot_dev' },
     ],
   },
 ];

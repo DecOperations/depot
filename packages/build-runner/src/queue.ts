@@ -2,14 +2,14 @@ import { randomUUID } from 'node:crypto';
 import { Queue, Worker } from 'bullmq';
 import IORedis from 'ioredis';
 import { eq } from 'drizzle-orm';
-import { db, deployments } from '@xops/db';
-import { LIMITS } from '@xops/config';
-import type { BuildJob } from '@xops/shared';
+import { db, deployments } from '@depot/db';
+import { LIMITS } from '@depot/config';
+import type { BuildJob } from '@depot/shared';
 import { BuildRunner } from './runner.js';
 import { getWorm } from './worm.js';
 import { wormPaths } from './worm-paths.js';
 
-const QUEUE_NAME = 'xops-build';
+const QUEUE_NAME = 'depot-build';
 
 export type QueuedBuildJob = BuildJob & { projectSlug: string };
 
@@ -17,20 +17,25 @@ let sharedRedis: IORedis | null = null;
 let buildQueue: Queue | null = null;
 let buildWorker: Worker | null = null;
 
-function redisUrl(): string {
-  const url = process.env.REDIS_URL;
+function optionalRedisUrl(): string | undefined {
+  return process.env.REDIS_URL;
+}
+
+function requireRedisUrl(): string {
+  const url = optionalRedisUrl();
   if (!url) throw new Error('REDIS_URL is required for the build queue');
   return url;
 }
 
 function getSharedRedis(): IORedis {
   if (!sharedRedis) {
-    sharedRedis = new IORedis(redisUrl(), { maxRetriesPerRequest: null });
+    sharedRedis = new IORedis(requireRedisUrl(), { maxRetriesPerRequest: null });
   }
   return sharedRedis;
 }
 
 export async function pingBuildRedis(): Promise<boolean> {
+  if (!optionalRedisUrl()) return false;
   try {
     await getSharedRedis().ping();
     return true;
@@ -61,6 +66,7 @@ export async function enqueueBuildJob(data: QueuedBuildJob): Promise<void> {
 export async function getBuildJobState(
   deploymentId: string,
 ): Promise<{ state: string | null }> {
+  if (!optionalRedisUrl()) return { state: null };
   const q = getBuildQueue();
   const job = await q.getJob(deploymentId);
   if (!job) return { state: null };
@@ -200,7 +206,7 @@ export async function shutdownBuildQueue(): Promise<void> {
 export async function probeS3Head(): Promise<boolean> {
   try {
     const worm = getWorm();
-    await worm.headObject(`__xops_probe__/${randomUUID()}`);
+    await worm.headObject(`__depot_probe__/${randomUUID()}`);
     return true;
   } catch (err: unknown) {
     const status = (err as { $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode;

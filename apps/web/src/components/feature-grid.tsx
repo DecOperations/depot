@@ -29,7 +29,7 @@ const FEATURES = [
   {
     icon: '🔧',
     title: 'Developer CLI',
-    desc: 'xops login, init, deploy. Ship from your terminal without ever opening a dashboard.',
+    desc: 'depot login, init, deploy. Ship from your terminal without ever opening a dashboard.',
   },
 ];
 

@@ -1,4 +1,4 @@
-import type { Framework } from '@xops/shared';
+import type { Framework } from '@depot/shared';
 
 // ── Framework presets ─────────────────────────
 

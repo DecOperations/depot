@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createCliToken } from '@xops/auth';
+import { createCliToken } from '@depot/auth';
 import { getSessionFromRequest } from '@/lib/api-session';
 import { getRedis } from '@/lib/redis';
 import { z } from 'zod';

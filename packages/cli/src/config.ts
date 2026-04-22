@@ -7,15 +7,15 @@ export interface LinkFile {
   slug: string;
 }
 
-interface XOpsCliConfig {
+interface DepotCliConfig {
   token?: string;
   apiUrl: string;
 }
 
-export const store = new Conf<XOpsCliConfig>({
-  projectName: 'xops',
+export const store = new Conf<DepotCliConfig>({
+  projectName: 'depot',
   defaults: {
-    apiUrl: process.env.XOPS_API_URL ?? 'https://xops.dev',
+    apiUrl: process.env.DEPOT_API_URL ?? 'https://depot.dev',
   },
 });
 
@@ -38,13 +38,13 @@ export function getApiUrl(): string {
 export function requireAuth(): string {
   const token = getToken();
   if (!token) {
-    console.error('Not logged in. Run: xops login');
+    console.error('Not logged in. Run: depot login');
     process.exit(1);
   }
   return token;
 }
 
-const LINK_REL = join('.xops', 'link.json');
+const LINK_REL = join('.depot', 'link.json');
 
 export function readLink(cwd = process.cwd()): LinkFile | null {
   const p = join(cwd, LINK_REL);
@@ -57,7 +57,7 @@ export function readLink(cwd = process.cwd()): LinkFile | null {
 }
 
 export function writeLink(data: LinkFile, cwd = process.cwd()): void {
-  const dir = join(cwd, '.xops');
+  const dir = join(cwd, '.depot');
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(cwd, LINK_REL), `${JSON.stringify(data, null, 2)}\n`);
 }

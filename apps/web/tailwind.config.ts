@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // xops brand
+        // depot brand
         brand: {
           50: '#f0f4ff',
           100: '#dde6ff',

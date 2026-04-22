@@ -7,20 +7,20 @@ import type {
   UpdateProjectInput,
   CreateDeploymentInput,
   StorageNamespace,
-} from '@xops/shared';
+} from '@depot/shared';
 
-export interface XOpsClientOptions {
+export interface DepotClientOptions {
   baseUrl: string;
   token?: string;
 }
 
-export class XOpsApiError extends Error {
+export class DepotApiError extends Error {
   readonly status: number;
   readonly code: string;
 
   constructor(status: number, code: string, message: string, readonly details?: unknown) {
     super(message);
-    this.name = 'XOpsApiError';
+    this.name = 'DepotApiError';
     this.status = status;
     this.code = code;
   }
@@ -35,9 +35,9 @@ function joinUrl(base: string, path: string): string {
 }
 
 /**
- * Typed HTTP client for the xops REST API (`/api/*` routes on the web app).
+ * Typed HTTP client for the depot REST API (`/api/*` routes on the web app).
  */
-export function createXOpsClient(options: XOpsClientOptions) {
+export function createDepotClient(options: DepotClientOptions) {
   const { baseUrl, token } = options;
 
   const baseHeaders = (): HeadersInit => ({
@@ -63,7 +63,7 @@ export function createXOpsClient(options: XOpsClientOptions) {
     const body = await parseJson(res);
     if (!res.ok) {
       const err = body.error as { message?: string; code?: string; details?: unknown } | undefined;
-      throw new XOpsApiError(
+      throw new DepotApiError(
         res.status,
         err?.code ?? 'http_error',
         err?.message ?? res.statusText,
@@ -71,7 +71,7 @@ export function createXOpsClient(options: XOpsClientOptions) {
       );
     }
     if (!body || typeof body !== 'object' || !('data' in body)) {
-      throw new XOpsApiError(500, 'invalid_response', 'Missing data envelope');
+      throw new DepotApiError(500, 'invalid_response', 'Missing data envelope');
     }
     return (body as { data: T }).data;
   }
@@ -84,7 +84,7 @@ export function createXOpsClient(options: XOpsClientOptions) {
     if (!res.ok) {
       const body = await parseJson(res);
       const err = body.error as { message?: string; code?: string } | undefined;
-      throw new XOpsApiError(
+      throw new DepotApiError(
         res.status,
         err?.code ?? 'http_error',
         err?.message ?? res.statusText,

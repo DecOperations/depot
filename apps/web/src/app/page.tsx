@@ -103,10 +103,10 @@ export default function HomePage() {
             Install the CLI and deploy without leaving your workflow.
           </p>
           <div className="terminal text-left space-y-1">
-            <p><span className="text-white/30">$</span> npm install -g @xops/cli</p>
-            <p><span className="text-white/30">$</span> xops login</p>
-            <p><span className="text-white/30">$</span> xops init</p>
-            <p><span className="text-white/30">$</span> xops deploy</p>
+            <p><span className="text-white/30">$</span> npm install -g @depot/cli</p>
+            <p><span className="text-white/30">$</span> depot login</p>
+            <p><span className="text-white/30">$</span> depot init</p>
+            <p><span className="text-white/30">$</span> depot deploy</p>
             <p className="text-white/40 mt-3">✅  Deployed → https://ipfs.io/ipfs/bafy...</p>
           </div>
         </div>

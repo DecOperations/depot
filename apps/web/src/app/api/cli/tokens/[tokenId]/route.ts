@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { deleteCliToken } from '@xops/auth';
+import { deleteCliToken } from '@depot/auth';
 import { getSessionFromRequest } from '@/lib/api-session';
 
 export async function DELETE(

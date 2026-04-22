@@ -6,7 +6,7 @@ export function middleware(req: NextRequest) {
   if (!pathname.startsWith('/app')) {
     return NextResponse.next();
   }
-  const session = req.cookies.get('xops_session')?.value;
+  const session = req.cookies.get('depot_session')?.value;
   if (!session) {
     const url = req.nextUrl.clone();
     url.pathname = '/login';
@@ -16,6 +16,7 @@ export function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
+/** Include exact `/app` — `/app/:path*` alone can miss the bare path in some Next versions. */
 export const config = {
-  matcher: ['/app/:path*'],
+  matcher: ['/app', '/app/:path*'],
 };

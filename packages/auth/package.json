@@ -1,5 +1,5 @@
 {
-  "name": "@xops/auth",
+  "name": "@depot/auth",
   "version": "0.1.0",
   "private": true,
   "main": "./dist/index.js",
@@ -19,8 +19,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@xops/db": "workspace:*",
-    "@xops/shared": "workspace:*",
+    "@depot/db": "workspace:*",
+    "@depot/shared": "workspace:*",
     "drizzle-orm": "^0.38.0",
     "iron-session": "^8.0.4",
     "siwe": "^2.3.2",

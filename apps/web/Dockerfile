@@ -15,7 +15,7 @@ FROM deps AS builder
 WORKDIR /app
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm exec turbo run build --filter=@xops/web
+RUN pnpm exec turbo run build --filter=@depot/web
 
 FROM base AS runner
 WORKDIR /app

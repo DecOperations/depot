@@ -1,6 +1,6 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { createXOpsClient } from '@xops/sdk';
+import { createDepotClient } from '@depot/sdk';
 import { getApiUrl, requireAuth, readLink } from '../config.js';
 
 export const statusCommand = new Command('status')
@@ -9,10 +9,10 @@ export const statusCommand = new Command('status')
     const token = requireAuth();
     const link = readLink();
     if (!link) {
-      console.error(chalk.red('  No .xops/link.json — run `xops link` first.\n'));
+      console.error(chalk.red('  No .depot/link.json — run `depot link` first.\n'));
       process.exit(1);
     }
-    const client = createXOpsClient({ baseUrl: getApiUrl(), token });
+    const client = createDepotClient({ baseUrl: getApiUrl(), token });
     const deployments = await client.deployments.list({ projectId: link.projectId, limit: 1 });
     if (!deployments.length) {
       console.log('  No deployments for this project yet.\n');

@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  xops s3worm key conventions
-//  Canonical paths for every object in the xops bucket — do not build keys elsewhere.
+//  depot s3worm key conventions
+//  Canonical paths for every object in the depot bucket — do not build keys elsewhere.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const wormPaths = {

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Plus, GitBranch, Zap, ArrowRight } from 'lucide-react';
 import { desc, eq, and, sql, gte } from 'drizzle-orm';
-import { db, projects, deployments } from '@xops/db';
+import { db, projects, deployments } from '@depot/db';
 import { requireSession, getCreditBalance } from '@/lib/auth';
 
 function formatAgo(d: Date): string {

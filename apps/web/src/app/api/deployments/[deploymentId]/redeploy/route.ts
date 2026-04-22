@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db, deployments, projects, creditLedger } from '@xops/db';
+import { db, deployments, projects, creditLedger } from '@depot/db';
 import { and, eq, sql } from 'drizzle-orm';
-import { generateId } from '@xops/shared';
-import { CREDITS } from '@xops/config';
+import { generateId } from '@depot/shared';
+import { CREDITS } from '@depot/config';
 import { getSessionFromRequest } from '@/lib/api-session';
 
 export async function POST(

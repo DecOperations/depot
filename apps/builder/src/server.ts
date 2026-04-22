@@ -1,6 +1,6 @@
 import Fastify from 'fastify';
 import { sql } from 'drizzle-orm';
-import { db } from '@xops/db';
+import { db } from '@depot/db';
 import { z } from 'zod';
 import {
   enqueueBuildJob,
@@ -10,7 +10,7 @@ import {
   shutdownBuildQueue,
   startBuildWorker,
   type QueuedBuildJob,
-} from '@xops/build-runner';
+} from '@depot/build-runner';
 
 const server = Fastify({ logger: true });
 
@@ -108,7 +108,11 @@ server.get('/build/:deploymentId/status', async (req) => {
 const port = parseInt(process.env.PORT ?? '3001', 10);
 
 async function main() {
-  startBuildWorker(server.log);
+  if (process.env.REDIS_URL) {
+    startBuildWorker(server.log);
+  } else {
+    server.log.warn('REDIS_URL not set — builder will start without a local BullMQ worker');
+  }
 
   const shutdown = async (signal: string) => {
     server.log.info({ signal }, 'Shutting down builder');

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db, projects } from '@xops/db';
+import { db, projects } from '@depot/db';
 import { and, eq } from 'drizzle-orm';
 import { wormPaths } from '@/lib/worm-paths';
 import { getSessionFromRequest } from '@/lib/api-session';
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
     const namespace = {
       projectSlug: project.slug,
       prefix,
-      bucket: process.env.S3_BUCKET ?? 'xops',
+      bucket: process.env.S3_BUCKET ?? 'depot',
     };
     return NextResponse.json({ data: { namespace } });
   } catch (err) {

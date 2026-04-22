@@ -1,4 +1,4 @@
-import { CREDITS } from '@xops/config';
+import { CREDITS } from '@depot/config';
 
 const PACKAGES = CREDITS.PACKAGES;
 

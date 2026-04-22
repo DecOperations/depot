@@ -39,7 +39,7 @@ export interface HeadObjectResult {
 
 /**
  * S3-compatible storage client with JSON helpers and listing.
- * API aligned with the xops platform contract (GPR package or workspace).
+ * API aligned with the depot platform contract (GPR package or workspace).
  */
 export class S3Worm {
   private readonly client: S3Client;

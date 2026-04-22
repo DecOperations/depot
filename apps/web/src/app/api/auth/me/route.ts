@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { getUserById } from '@xops/auth';
+import { getUserById } from '@depot/auth';
 import { getSessionFromRequest } from '@/lib/api-session';
 
 export async function GET(req: NextRequest) {

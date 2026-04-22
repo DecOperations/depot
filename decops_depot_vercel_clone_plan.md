@@ -1,4 +1,4 @@
-# DecOps / XOps Deploy Platform — V1 Product Plan
+# DecOps / Depot Deploy Platform — V1 Product Plan
 
 ## One-line goal
 > **Note:** This document is an early architecture sketch. For the current stack (including `@decoperations/s3worm` / S3 Wrapped ORM, builder queue, and web routes), prefer `README.md` and `CLAUDE.md`.
@@ -383,12 +383,12 @@ Responsibilities:
 
 Suggested commands:
 ```bash
-xops login
-xops init
-xops link
-xops deploy
-xops logs
-xops projects
+depot login
+depot init
+depot link
+depot deploy
+depot logs
+depot projects
 ```
 
 ## `packages/components`
@@ -841,7 +841,7 @@ stateDiagram-v2
 
 ## Init
 ```bash
-xops init
+depot init
 ```
 - detects framework
 - creates project config
@@ -849,7 +849,7 @@ xops init
 
 ## Login
 ```bash
-xops login
+depot login
 ```
 - opens browser
 - authenticates session
@@ -857,7 +857,7 @@ xops login
 
 ## Deploy
 ```bash
-xops deploy
+depot deploy
 ```
 - checks linked project
 - creates deployment
@@ -915,5 +915,5 @@ The actual MVP should stay very small:
 - credits ledger
 - `s3worm` metadata model
 
-That is enough to feel real and enough to grow into the bigger DecOps/XOps vision.
+That is enough to feel real and enough to grow into the bigger DecOps/Depot vision.
 

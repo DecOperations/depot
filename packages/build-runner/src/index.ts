@@ -1,5 +1,5 @@
 export { BuildRunner, detectFramework } from './runner.js';
-export type { BuildJob, BuildResult } from '@xops/shared';
+export type { BuildJob, BuildResult } from '@depot/shared';
 export * from './ipfs/index.js';
 export {
   getBuildQueue,

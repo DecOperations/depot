@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db, deployments, projects } from '@xops/db';
+import { db, deployments, projects } from '@depot/db';
 import { and, eq } from 'drizzle-orm';
 import { getWorm } from '@/lib/worm';
 import { getSessionFromRequest } from '@/lib/api-session';

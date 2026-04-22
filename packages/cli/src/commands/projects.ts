@@ -1,6 +1,6 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { createXOpsClient } from '@xops/sdk';
+import { createDepotClient } from '@depot/sdk';
 import { getApiUrl, requireAuth } from '../config.js';
 
 export const projectsCommand = new Command('projects')
@@ -8,7 +8,7 @@ export const projectsCommand = new Command('projects')
   .addCommand(
     new Command('list').description('List all projects').action(async () => {
       const token = requireAuth();
-      const client = createXOpsClient({ baseUrl: getApiUrl(), token });
+      const client = createDepotClient({ baseUrl: getApiUrl(), token });
       const projects = await client.projects.list();
       if (!projects.length) {
         console.log('\n  No projects yet.\n');

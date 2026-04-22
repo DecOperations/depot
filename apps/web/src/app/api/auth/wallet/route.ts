@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SiweMessage } from 'siwe';
-import { verifySiweMessage, linkWallet } from '@xops/auth';
-import { validateSession } from '@xops/auth';
+import { verifySiweMessage, linkWallet } from '@depot/auth';
+import { validateSession } from '@depot/auth';
 import { getRedis } from '@/lib/redis';
 
 function nonceKey(userId: string) {
@@ -9,7 +9,7 @@ function nonceKey(userId: string) {
 }
 
 export async function POST(req: NextRequest) {
-  const sessionToken = req.cookies.get('xops_session')?.value;
+  const sessionToken = req.cookies.get('depot_session')?.value;
   if (!sessionToken) {
     return NextResponse.json({ error: { message: 'Unauthorized' } }, { status: 401 });
   }

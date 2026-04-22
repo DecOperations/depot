@@ -1,6 +1,6 @@
 import { getWorm } from './worm';
 import { wormPaths } from './worm-paths';
-import type { DeploymentManifest, IpfsRecord } from '@xops/shared';
+import type { DeploymentManifest, IpfsRecord } from '@depot/shared';
 
 export async function writeManifest(
   userId: string,

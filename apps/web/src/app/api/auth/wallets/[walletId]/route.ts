@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { deleteWallet } from '@xops/auth';
+import { deleteWallet } from '@depot/auth';
 import { getSessionFromRequest } from '@/lib/api-session';
 
 export async function DELETE(

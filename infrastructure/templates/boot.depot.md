@@ -1,11 +1,11 @@
-# boot.xops
+# boot.depot
 
-`boot.xops` is the project-level config file — analogous to `vercel.json`.
-It lives at the root of a user's project and tells the xops build system how to handle the project.
+`boot.depot` is the project-level config file — analogous to `vercel.json`.
+It lives at the root of a user's project and tells the depot build system how to handle the project.
 
 ---
 
-## Example: `xops.json`
+## Example: `depot.json`
 
 ```json
 {
@@ -92,20 +92,20 @@ Deployment manifests use a **first-write policy** (no overwrites after create) s
 
 ```bash
 # Install CLI
-npm install -g @xops/cli
+npm install -g @depot/cli
 
 # Login
-xops login
+depot login
 
-# Initialize project (creates xops.json)
-xops init
+# Initialize project (creates depot.json)
+depot init
 
 # Deploy
-xops deploy
+depot deploy
 
 # View logs
-xops logs
+depot logs
 
 # List projects
-xops projects list
+depot projects list
 ```

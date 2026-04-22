@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────
-#  xops — boot.xops Makefile
+#  depot — boot.depot Makefile
 #  Universal bootstrap for the deployment platform
 # ─────────────────────────────────────────────
 
@@ -16,7 +16,7 @@ RESET := \033[0m
 
 .PHONY: bootstrap
 bootstrap: check-deps env infra-up install db-migrate worm-codegen ## Full first-run setup (run this once)
-	@echo -e "\n$(GREEN)$(BOLD)✅  xops is ready!$(RESET)"
+	@echo -e "\n$(GREEN)$(BOLD)✅  depot is ready!$(RESET)"
 	@echo -e "   Run $(CYAN)make dev$(RESET) to start all services."
 	@echo -e "   Run $(CYAN)make open$(RESET) to open the app in your browser.\n"
 
@@ -48,7 +48,7 @@ install: ## Install all pnpm dependencies (set GITHUB_TOKEN for GPR-only @decope
 
 .PHONY: worm-codegen
 worm-codegen: ## Regenerate TypeScript stubs from .worm/schema.json
-	pnpm --filter @xops/web run worm:codegen
+	pnpm --filter @depot/web run worm:codegen
 	@echo -e "$(GREEN)✔  s3worm types regenerated$(RESET)"
 
 ##@ 🐳 Infrastructure
@@ -80,20 +80,20 @@ infra-logs: ## Tail infrastructure logs
 .PHONY: db-migrate
 db-migrate: ## Run database migrations
 	@echo -e "$(BOLD)Running migrations...$(RESET)"
-	pnpm --filter @xops/db run db:migrate
+	pnpm --filter @depot/db run db:migrate
 	@echo -e "$(GREEN)✔  Migrations applied$(RESET)"
 
 .PHONY: db-push
 db-push: ## Push schema directly (dev only)
-	pnpm --filter @xops/db run db:push
+	pnpm --filter @depot/db run db:push
 
 .PHONY: db-studio
 db-studio: ## Open Drizzle Studio
-	pnpm --filter @xops/db run db:studio
+	pnpm --filter @depot/db run db:studio
 
 .PHONY: db-seed
 db-seed: ## Seed database with dev data
-	pnpm --filter @xops/db run db:seed
+	pnpm --filter @depot/db run db:seed
 
 ##@ 🔧 Development
 
@@ -103,15 +103,11 @@ dev: ## Start all apps in dev mode
 
 .PHONY: dev-web
 dev-web: ## Start web app only
-	pnpm --filter @xops/web run dev
+	pnpm --filter @depot/web run dev
 
 .PHONY: dev-builder
 dev-builder: ## Start builder service only
-	pnpm --filter @xops/builder run dev
-
-.PHONY: dev-docs
-dev-docs: ## Start docs site only
-	pnpm --filter @xops/docs run dev
+	pnpm --filter @depot/builder run dev
 
 ##@ 🏗️ Build
 
@@ -121,7 +117,7 @@ build: ## Build all packages and apps
 
 .PHONY: build-web
 build-web: ## Build web app only
-	pnpm --filter @xops/web run build
+	pnpm --filter @depot/web run build
 
 .PHONY: typecheck
 typecheck: ## Run TypeScript type checks across all packages
@@ -138,18 +134,18 @@ test: ## Run tests across all packages
 ##@ 🔨 CLI
 
 .PHONY: cli-build
-cli-build: ## Build the xops CLI
-	pnpm --filter @xops/cli run build
+cli-build: ## Build the depot CLI
+	pnpm --filter @depot/cli run build
 
 .PHONY: cli-link
 cli-link: ## Link CLI globally for local development
-	pnpm --filter @xops/cli run build
-	pnpm --filter @xops/cli link --global
-	@echo -e "$(GREEN)✔  'xops' command linked globally$(RESET)"
+	pnpm --filter @depot/cli run build
+	pnpm -C packages/cli link --global
+	@echo -e "$(GREEN)✔  'depot' command linked globally$(RESET)"
 
 .PHONY: cli-unlink
 cli-unlink: ## Unlink global CLI
-	pnpm unlink --global @xops/cli
+	pnpm -C packages/cli unlink --global
 
 ##@ 🧹 Maintenance
 
@@ -174,6 +170,6 @@ open: ## Open the web app in browser
 
 .PHONY: help
 help: ## Show this help
-	@awk 'BEGIN {FS = ":.*##"; printf "\n$(BOLD)xops$(RESET) — boot.xops deployment platform\n\nUsage: make $(CYAN)<target>$(RESET)\n"} \
+	@awk 'BEGIN {FS = ":.*##"; printf "\n$(BOLD)depot$(RESET) — boot.depot deployment platform\n\nUsage: make $(CYAN)<target>$(RESET)\n"} \
 	/^[a-zA-Z_0-9-]+:.*?##/ { printf "  $(CYAN)%-20s$(RESET) %s\n", $$1, $$2 } \
 	/^##@/ { printf "\n$(BOLD)%s$(RESET)\n", substr($$0, 5) } ' $(MAKEFILE_LIST)

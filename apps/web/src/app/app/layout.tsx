@@ -1,7 +1,7 @@
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppHeader } from '@/components/app-header';
 import { requireSession, getCreditBalance } from '@/lib/auth';
-import { getUserById } from '@xops/auth';
+import { getUserById } from '@depot/auth';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await requireSession();

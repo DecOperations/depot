@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { randomBytes } from 'crypto';
-import { getGitHubAuthUrl } from '@xops/auth';
+import { buildGitHubAuthorizeUrl } from '@/lib/github-oauth-web';
 
 export default async function SignupPage({
   searchParams,
@@ -9,7 +9,7 @@ export default async function SignupPage({
 }) {
   const sp = await searchParams;
   const state = randomBytes(16).toString('hex');
-  const githubUrl = getGitHubAuthUrl(state);
+  const githubUrl = buildGitHubAuthorizeUrl(state);
   const plan = sp.plan;
 
   return (
@@ -21,7 +21,7 @@ export default async function SignupPage({
             <span className="w-7 h-7 rounded-md bg-brand-500 flex items-center justify-center text-sm font-black">
               X
             </span>
-            xops
+            depot
           </Link>
           <p className="mt-3 text-sm text-white/50">Create your account</p>
           {plan && (

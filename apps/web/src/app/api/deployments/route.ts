@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { validateSession } from '@xops/auth';
-import { db, deployments, projects, creditLedger } from '@xops/db';
+import { validateSession } from '@depot/auth';
+import { db, deployments, projects, creditLedger } from '@depot/db';
 import { eq, and, desc, sql } from 'drizzle-orm';
-import { CREDITS, FRAMEWORK_PRESETS } from '@xops/config';
-import { generateId } from '@xops/shared';
+import { CREDITS, FRAMEWORK_PRESETS } from '@depot/config';
+import { generateId } from '@depot/shared';
 import { z } from 'zod';
 
 const CreateDeploymentSchema = z.object({
@@ -159,7 +159,7 @@ async function getCreditBalance(userId: string): Promise<number> {
 
 async function getSession(req: NextRequest) {
   const token =
-    req.cookies.get('xops_session')?.value ??
+    req.cookies.get('depot_session')?.value ??
     req.headers.get('Authorization')?.replace('Bearer ', '');
   if (!token) return null;
   return validateSession(token);

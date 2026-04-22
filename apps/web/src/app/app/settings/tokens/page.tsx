@@ -1,4 +1,4 @@
-import { listCliTokens } from '@xops/auth';
+import { listCliTokens } from '@depot/auth';
 import { requireSession } from '@/lib/auth';
 import { TokensClient, type TokenRow } from './tokens-client';
 

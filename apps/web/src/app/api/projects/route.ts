@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { validateSession } from '@xops/auth';
-import { db, projects } from '@xops/db';
+import { validateSession } from '@depot/auth';
+import { db, projects } from '@depot/db';
 import { desc, eq } from 'drizzle-orm';
-import { generateId, slugify } from '@xops/shared';
+import { generateId, slugify } from '@depot/shared';
 import { z } from 'zod';
 
 const CreateProjectSchema = z.object({
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
 
 async function getSession(req: NextRequest) {
   const token =
-    req.cookies.get('xops_session')?.value ??
+    req.cookies.get('depot_session')?.value ??
     req.headers.get('Authorization')?.replace('Bearer ', '');
   if (!token) return null;
   return validateSession(token);

@@ -69,7 +69,7 @@ export function TokensClient({ initialTokens }: { initialTokens: TokenRow[] }) {
           <div>
             <h2 className="text-sm font-semibold">CLI Tokens</h2>
             <p className="text-xs text-white/40 mt-0.5">
-              Used by the xops CLI to authenticate from your terminal.
+              Used by the depot CLI to authenticate from your terminal.
             </p>
           </div>
           <button
@@ -135,19 +135,19 @@ export function TokensClient({ initialTokens }: { initialTokens: TokenRow[] }) {
             <span className="text-white/30"># Install CLI</span>
           </p>
           <p>
-            <span className="text-white/30">$</span> npm install -g @xops/cli
+            <span className="text-white/30">$</span> npm install -g @depot/cli
           </p>
           <p className="mt-2">
             <span className="text-white/30"># Login (opens browser)</span>
           </p>
           <p>
-            <span className="text-white/30">$</span> xops login
+            <span className="text-white/30">$</span> depot login
           </p>
           <p className="mt-2">
             <span className="text-white/30"># Deploy your project</span>
           </p>
           <p>
-            <span className="text-white/30">$</span> xops deploy
+            <span className="text-white/30">$</span> depot deploy
           </p>
         </div>
       </section>

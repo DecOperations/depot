@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { creditLedger, db, deployments, projects } from '@xops/db';
+import { creditLedger, db, deployments, projects } from '@depot/db';
 import { and, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { getSessionFromRequest } from '@/lib/api-session';

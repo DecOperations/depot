@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { Bell, Wallet } from 'lucide-react';
 import { useAccount } from 'wagmi';
-import { formatCredits } from '@xops/shared';
+import { formatCredits } from '@depot/shared';
 
 export type HeaderUser = {
   name: string;

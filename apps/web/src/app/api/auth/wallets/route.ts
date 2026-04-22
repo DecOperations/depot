@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { listWallets } from '@xops/auth';
+import { listWallets } from '@depot/auth';
 import { getSessionFromRequest } from '@/lib/api-session';
 
 export async function GET(req: NextRequest) {

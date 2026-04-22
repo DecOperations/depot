@@ -1,22 +1,22 @@
-name: xops-dev
+name: depot-dev
 
 services:
   # ── Postgres ──────────────────────────────────
   postgres:
     image: postgres:16-alpine
-    container_name: xops-postgres
+    container_name: depot-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: xops
-      POSTGRES_PASSWORD: xops
-      POSTGRES_DB: xops
+      POSTGRES_USER: depot
+      POSTGRES_PASSWORD: depot
+      POSTGRES_DB: depot
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U xops"]
+      test: ["CMD-SHELL", "pg_isready -U depot"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -24,7 +24,7 @@ services:
   # ── Redis ─────────────────────────────────────
   redis:
     image: redis:7-alpine
-    container_name: xops-redis
+    container_name: depot-redis
     restart: unless-stopped
     ports:
       - "6379:6379"
@@ -40,7 +40,7 @@ services:
   # ── MinIO (local s3worm) ──────────────────────
   minio:
     image: minio/minio:latest
-    container_name: xops-minio
+    container_name: depot-minio
     restart: unless-stopped
     environment:
       MINIO_ROOT_USER: minioadmin
@@ -60,16 +60,16 @@ services:
   # ── MinIO bucket init ─────────────────────────
   minio-init:
     image: minio/mc:latest
-    container_name: xops-minio-init
+    container_name: depot-minio-init
     depends_on:
       minio:
         condition: service_healthy
     entrypoint: >
       /bin/sh -c "
         mc alias set local http://minio:9000 minioadmin minioadmin;
-        mc mb --ignore-existing local/xops;
-        mc anonymous set download local/xops/public;
-        echo 'MinIO bucket xops ready';
+        mc mb --ignore-existing local/depot;
+        mc anonymous set download local/depot/public;
+        echo 'MinIO bucket depot ready';
       "
 
 volumes:

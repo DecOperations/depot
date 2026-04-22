@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # infrastructure/scripts/bootstrap.sh
-# Idempotent first-run setup for xops development environment
+# Idempotent first-run setup for depot development environment
 set -euo pipefail
 
 BOLD='\033[1m'; GREEN='\033[32m'; CYAN='\033[36m'; YELLOW='\033[33m'; RED='\033[31m'; RESET='\033[0m'
@@ -57,7 +57,7 @@ ok "Postgres, Redis, MinIO running"
 # Wait for Postgres to be healthy
 log "Waiting for Postgres to be ready"
 for i in {1..20}; do
-  if docker exec xops-postgres pg_isready -U xops >/dev/null 2>&1; then
+  if docker exec depot-postgres pg_isready -U depot >/dev/null 2>&1; then
     ok "Postgres ready"
     break
   fi
@@ -67,22 +67,22 @@ done
 
 # ── 5. Database migrations ────────────────────
 log "Running database migrations"
-pnpm --filter @xops/db run db:migrate 2>/dev/null || {
+pnpm --filter @depot/db run db:migrate 2>/dev/null || {
   warn "No migrations found — running db:push instead"
-  pnpm --filter @xops/db run db:push
+  pnpm --filter @depot/db run db:push
 }
 ok "Database schema applied"
 
 # ── 6. Build packages ─────────────────────────
 log "Building shared packages"
-pnpm --filter @xops/shared run build
-pnpm --filter @xops/config run build
+pnpm --filter @depot/shared run build
+pnpm --filter @depot/config run build
 ok "Packages built"
 
 # ── Done ──────────────────────────────────────
 echo ""
 echo -e "${GREEN}${BOLD}╔═══════════════════════════════════════╗${RESET}"
-echo -e "${GREEN}${BOLD}║   xops bootstrap complete! 🚀          ║${RESET}"
+echo -e "${GREEN}${BOLD}║   depot bootstrap complete! 🚀          ║${RESET}"
 echo -e "${GREEN}${BOLD}╚═══════════════════════════════════════╝${RESET}"
 echo ""
 echo -e "  Services:"
@@ -92,7 +92,7 @@ echo -e "    ${CYAN}MinIO${RESET}      localhost:9000  (console: localhost:9001)
 echo ""
 echo -e "  Next:"
 echo -e "    ${CYAN}make dev${RESET}         — start all apps"
-echo -e "    ${CYAN}make cli-link${RESET}    — install xops CLI globally"
+echo -e "    ${CYAN}make cli-link${RESET}    — install depot CLI globally"
 echo -e "    ${CYAN}make open${RESET}        — open web app"
 echo -e "    ${CYAN}pnpm typecheck${RESET}   — verify TypeScript"
 echo -e "    ${CYAN}pnpm test${RESET}        — Vitest unit smoke tests"

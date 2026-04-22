@@ -1,16 +1,16 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { deleteSession } from '@xops/auth';
+import { deleteSession } from '@depot/auth';
 export async function POST(req: NextRequest) {
   try {
     const token =
-      req.cookies.get('xops_session')?.value ??
+      req.cookies.get('depot_session')?.value ??
       req.headers.get('Authorization')?.replace('Bearer ', '');
     if (token) {
       await deleteSession(token);
     }
     const res = NextResponse.json({ data: { ok: true } });
-    res.cookies.set('xops_session', '', {
+    res.cookies.set('depot_session', '', {
       httpOnly: true,
       path: '/',
       maxAge: 0,

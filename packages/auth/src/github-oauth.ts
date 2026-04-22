@@ -10,7 +10,12 @@ export function getGitHubAuthUrl(state: string): string {
   return `https://github.com/login/oauth/authorize?${params}`;
 }
 
-export async function exchangeGitHubCode(code: string): Promise<string> {
+export async function exchangeGitHubCode(
+  code: string,
+  creds?: { clientId: string; clientSecret: string },
+): Promise<string> {
+  const client_id = creds?.clientId ?? process.env.GITHUB_CLIENT_ID;
+  const client_secret = creds?.clientSecret ?? process.env.GITHUB_CLIENT_SECRET;
   const res = await fetch('https://github.com/login/oauth/access_token', {
     method: 'POST',
     headers: {
@@ -18,8 +23,8 @@ export async function exchangeGitHubCode(code: string): Promise<string> {
       Accept: 'application/json',
     },
     body: JSON.stringify({
-      client_id: process.env.GITHUB_CLIENT_ID,
-      client_secret: process.env.GITHUB_CLIENT_SECRET,
+      client_id,
+      client_secret,
       code,
     }),
   });

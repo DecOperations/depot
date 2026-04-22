@@ -7,7 +7,7 @@ export function NavBar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 font-bold text-lg tracking-tight">
           <span className="w-6 h-6 rounded bg-brand-500 flex items-center justify-center text-xs font-black">X</span>
-          xops
+          depot
         </Link>
 
         {/* Links */}

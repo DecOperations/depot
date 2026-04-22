@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 const LINES = [
-  { text: '$ xops deploy', delay: 0, color: 'text-white' },
+  { text: '$ depot deploy', delay: 0, color: 'text-white' },
   { text: '  ✓ Cloning repo...', delay: 600, color: 'text-white/60' },
   { text: '  ✓ Detected: Vite', delay: 1100, color: 'text-white/60' },
   { text: '  ✓ Installing deps...', delay: 1500, color: 'text-white/60' },
@@ -35,7 +35,7 @@ export function HeroTerminal() {
           <span className="w-3 h-3 rounded-full bg-red-500/60" />
           <span className="w-3 h-3 rounded-full bg-yellow-500/60" />
           <span className="w-3 h-3 rounded-full bg-green-500/60" />
-          <span className="ml-2 text-xs text-white/30 font-mono">xops deploy</span>
+          <span className="ml-2 text-xs text-white/30 font-mono">depot deploy</span>
         </div>
 
         {/* Terminal body */}

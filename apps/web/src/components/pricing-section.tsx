@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CREDITS } from '@xops/config';
+import { CREDITS } from '@depot/config';
 
 const PLANS = CREDITS.PACKAGES.map((p) => ({
   id: p.id,

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { db, creditLedger } from '@xops/db';
+import { db, creditLedger } from '@depot/db';
 import { eq, sql } from 'drizzle-orm';
 import { getSessionFromRequest } from '@/lib/api-session';
 

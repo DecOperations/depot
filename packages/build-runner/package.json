@@ -1,13 +1,15 @@
 {
-  "name": "@xops/build-runner",
+  "name": "@depot/build-runner",
   "version": "0.1.0",
   "private": true,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "scripts": {
@@ -19,12 +21,12 @@
   "dependencies": {
     "@decoperations/s3worm": "workspace:*",
     "@pinata/sdk": "^2.1.0",
-    "@xops/config": "workspace:*",
-    "@xops/db": "workspace:*",
-    "@xops/shared": "workspace:*",
+    "@depot/config": "workspace:*",
+    "@depot/db": "workspace:*",
+    "@depot/shared": "workspace:*",
     "bullmq": "^5.34.5",
     "drizzle-orm": "^0.38.0",
-    "execa": "^9.0.0",
+    "execa": "^8.0.0",
     "glob": "^11.0.0",
     "ioredis": "^5.4.2",
     "zod": "^3.23.0"

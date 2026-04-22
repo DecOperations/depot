@@ -6,7 +6,7 @@ import { setToken } from '../config.js';
 import { apiRequest } from '../api.js';
 
 export const loginCommand = new Command('login')
-  .description('Authenticate with xops')
+  .description('Authenticate with depot')
   .action(async () => {
     const spinner = ora('Starting login...').start();
 
@@ -19,7 +19,7 @@ export const loginCommand = new Command('login')
 
       spinner.stop();
 
-      console.log('\n' + chalk.bold('  Login to xops'));
+      console.log('\n' + chalk.bold('  Login to depot'));
       console.log('  ─────────────────────────────────────');
       console.log(`  1. Visit: ${chalk.cyan(verificationUrl)}`);
       console.log(`  2. Enter code: ${chalk.yellow.bold(code)}`);

@@ -8,7 +8,7 @@ export default function LoginPage() {
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 font-bold text-xl mb-2">
             <span className="w-7 h-7 rounded-lg bg-brand-500 flex items-center justify-center text-sm font-black">X</span>
-            xops
+            depot
           </div>
           <p className="text-sm text-white/40">Deploy with wallet-native ownership</p>
         </div>

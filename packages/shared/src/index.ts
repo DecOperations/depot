@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  @xops/shared — Platform-wide types
+//  @depot/shared — Platform-wide types
 // ─────────────────────────────────────────────
 
 // ── Entities ──────────────────────────────────
@@ -67,7 +67,7 @@ export interface UpdateProjectInput {
 /** API body for POST /api/deployments */
 export interface CreateDeploymentInput {
   projectId: string;
-  config?: XOpsConfig;
+  config?: DepotConfig;
   message?: string;
   production?: boolean;
 }
@@ -137,7 +137,7 @@ export type CreditReason =
 
 // ── Config ────────────────────────────────────
 
-export interface XOpsConfig {
+export interface DepotConfig {
   name?: string;
   framework?: Framework;
   rootDir?: string;
@@ -217,7 +217,7 @@ export interface BuildJob {
   userId: string;
   /** S3 namespace segment; falls back to projectId when omitted */
   projectSlug?: string;
-  config: XOpsConfig;
+  config: DepotConfig;
   repoUrl: string | null;
   commitSha: string | null;
   branch: string | null;

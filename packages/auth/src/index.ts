@@ -7,9 +7,9 @@ import {
   sessions,
   cliTokens,
   creditLedger,
-} from '@xops/db';
+} from '@depot/db';
 import { eq, and, desc } from 'drizzle-orm';
-import { generateId } from '@xops/shared';
+import { generateId } from '@depot/shared';
 import { createHash, randomBytes } from 'crypto';
 
 // ── Session ───────────────────────────────────

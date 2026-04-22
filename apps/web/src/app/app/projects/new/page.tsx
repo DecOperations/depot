@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { GitBranch, Upload, Layout } from 'lucide-react';
-import { FRAMEWORK_PRESETS } from '@xops/config';
-import type { Framework } from '@xops/shared';
+import { FRAMEWORK_PRESETS } from '@depot/config';
+import type { Framework } from '@depot/shared';
 
 type Mode = 'github' | 'upload' | 'template';
 

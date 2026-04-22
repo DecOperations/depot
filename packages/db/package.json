@@ -1,5 +1,5 @@
 {
-  "name": "@xops/db",
+  "name": "@depot/db",
   "version": "0.1.0",
   "private": true,
   "main": "./dist/index.js",
@@ -24,11 +24,12 @@
     "db:seed": "tsx src/seed.ts"
   },
   "dependencies": {
-    "@xops/shared": "workspace:*",
+    "@depot/shared": "workspace:*",
     "drizzle-orm": "^0.38.0",
     "postgres": "^3.4.5"
   },
   "devDependencies": {
+    "dotenv": "^17.4.2",
     "drizzle-kit": "^0.30.0",
     "tsx": "^4.19.0",
     "typescript": "*"

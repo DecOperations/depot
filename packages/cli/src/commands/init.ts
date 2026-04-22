@@ -3,24 +3,24 @@ import { existsSync, writeFileSync, readFileSync } from 'fs';
 import { join, basename } from 'path';
 import chalk from 'chalk';
 import { select, input, confirm } from '@inquirer/prompts';
-import type { Framework, XOpsConfig } from '@xops/shared';
-import { FRAMEWORK_PRESETS } from '@xops/config';
+import type { Framework, DepotConfig } from '@depot/shared';
+import { FRAMEWORK_PRESETS } from '@depot/config';
 
 export const initCommand = new Command('init')
-  .description('Initialize xops in current directory')
+  .description('Initialize depot in current directory')
   .action(async () => {
     const cwd = process.cwd();
-    const configPath = join(cwd, 'xops.json');
+    const configPath = join(cwd, 'depot.json');
 
     if (existsSync(configPath)) {
       const overwrite = await confirm({
-        message: 'xops.json already exists. Overwrite?',
+        message: 'depot.json already exists. Overwrite?',
         default: false,
       });
       if (!overwrite) return;
     }
 
-    console.log(`\n  ${chalk.bold('Initialize xops project')}\n`);
+    console.log(`\n  ${chalk.bold('Initialize depot project')}\n`);
 
     // Detect default name from directory or package.json
     let defaultName = basename(cwd);
@@ -57,7 +57,7 @@ export const initCommand = new Command('init')
       default: preset.outputDir,
     });
 
-    const config: XOpsConfig = {
+    const config: DepotConfig = {
       name,
       framework,
       rootDir: '.',
@@ -68,8 +68,8 @@ export const initCommand = new Command('init')
 
     writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
 
-    console.log(`\n  ${chalk.green('✔')} Created xops.json`);
+    console.log(`\n  ${chalk.green('✔')} Created depot.json`);
     console.log(`\n  Next steps:`);
-    console.log(`    ${chalk.cyan('xops link')}    — link to a remote project`);
-    console.log(`    ${chalk.cyan('xops deploy')}  — deploy to xops\n`);
+    console.log(`    ${chalk.cyan('depot link')}    — link to a remote project`);
+    console.log(`    ${chalk.cyan('depot deploy')}  — deploy to depot\n`);
   });

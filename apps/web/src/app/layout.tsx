@@ -6,13 +6,13 @@ import { Providers } from './providers';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: { default: 'xops — Deploy with wallet-native ownership', template: '%s | xops' },
+  title: { default: 'depot — Deploy with wallet-native ownership', template: '%s | depot' },
   description:
     'A clean deploy platform for static apps, IPFS publishing, and programmable infrastructure.',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://xops.dev'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://depot.dev'),
   openGraph: {
     type: 'website',
-    siteName: 'xops',
+    siteName: 'depot',
   },
 };
 
